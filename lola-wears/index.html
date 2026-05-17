@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lola Wears - Cozy Nightwear</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #0a0e27;
+        }
+
+        /* Nightly feel background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+                        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0));
+            background-size: 200px 200px;
+            background-repeat: repeat;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        nav {
+            background: #0f0f23;
+            color: white;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #c4a0ff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1a1a3e 0%, #2d1b4e 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            background: #c4a0ff;
+            color: #1a1a3e;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background: #d4b4ff;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #e8d5ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            color: #2d1b4e;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 24px;
+            color: #1a1a3e;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .about {
+            background: rgba(255,255,255,0.9);
+            padding: 60px 20px;
+            border-radius: 15px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .contact {
+            background: rgba(255,255,255,0.95);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        textarea {
+            height: 150px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #1a1a3e 0%, #2d1b4e 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            margin-top: 30px;
+            text-align: center;
+            padding: 20px;
+            background: #f5f0ff;
+            border-radius: 10px;
+        }
+
+        footer {
+            background: #0f0f23;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <nav>
+        <ul>
+            <li><a href="#home">🌙 Home</a></li>
+            <li><a href="#products">🛍️ Products</a></li>
+            <li><a href="#about">💜 About</a></li>
+            <li><a href="#contact">📞 Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section id="home" class="hero">
+            <h1>✨ Lola Wears ✨</h1>
+            <p>Dream in Comfort • Wake Up Beautiful</p>
+            <p style="font-size: 16px;">🌙 Your perfect night's sleep starts here 🌙</p>
+            <a href="#products" class="btn">Shop Cozy Pajamas →</a>
+        </section>
+
+        <section id="products">
+            <h2 style="text-align: center; font-size: 36px; margin-bottom: 40px; color: white;">🌟 Our Nightwear Collection 🌟</h2>
+            <div class="products">
+                <!-- Product 1 - Silk Dream Set -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/pajama1.jpg" alt="Silk Dream Set by Lola Wears">
+                    </div>
+                    <h3>Silk Dream Set</h3>
+                    <p>Luxurious silk pajamas for ultimate comfort</p>
+                    <div class="price">₦25,000</div>
+                    <button onclick="window.location.href='tel:+2347040318362'">📞 Call to Order</button>
+                </div>
+
+                <!-- Product 2 - Cotton Night Set -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/pajama2.jpg" alt="Cotton Night Set by Lola Wears">
+                    </div>
+                    <h3>Cotton Night Set</h3>
+                    <p>Breathable cotton, perfect for all seasons</p>
+                    <div class="price">₦15,000</div>
+                    <button onclick="window.location.href='tel:+2347040318362'">📞 Call to Order</button>
+                </div>
+
+                <!-- Product 3 - Family Matching Set -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/pajama3.jpg" alt="Family Matching Set by Lola Wears">
+                    </div>
+                    <h3>Family Matching Set</h3>
+                    <p>Matching pajamas for the whole family</p>
+                    <div class="price">₦45,000</div>
+                    <button onclick="window.location.href='tel:+2347040318362'">📞 Call to Order</button>
+                </div>
+
+                <!-- Product 4 - Luxury Satin Set (Adult Female) -->
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="images/pajama4.jpg" alt="Luxury Satin Set by Lola Wears">
+                    </div>
+                    <h3>Luxury Satin Set</h3>
+                    <p>Elegant satin pajamas for a glamorous night's sleep</p>
+                    <div class="price">₦30,000</div>
+                    <button onclick="window.location.href='tel:+2347040318362'">📞 Call to Order</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2 style="font-size: 36px; margin-bottom: 20px;">💜 About Lola Wears 💜</h2>
+            <p style="font-size: 18px;">Lola Wears brings you the coziest, most beautiful pajamas for a perfect night's sleep. Every piece is made with love and attention to detail, because we believe everyone deserves to feel comfortable and beautiful while they dream.</p>
+            <div style="margin-top: 30px;">
+                <p>✨ 100% Satisfaction Guaranteed ✨</p>
+                <p>✨ Free Delivery in Lagos ✨</p>
+                <p>✨ Easy Returns within 7 days ✨</p>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2 style="font-size: 36px; margin-bottom: 20px; text-align: center;">🌙 Contact Lola Wears 🌙</h2>
+            
+            <div class="contact-info">
+                <p style="font-size: 20px; margin-bottom: 15px;">📞 <strong>Call or WhatsApp:</strong></p>
+                <p style="font-size: 28px; font-weight: bold; margin-bottom: 20px;">
+                    <a href="tel:+2347040318362" style="color: #2d1b4e; text-decoration: none;">+234 704 031 8362</a>
+                </p>
+                <p>💬 Click the number to call directly from your phone!</p>
+                <hr style="margin: 20px 0;">
+                <p>📧 Email: lola.wears@cozynight.com</p>
+                <p>⏰ Business Hours: Monday - Saturday, 10AM - 8PM</p>
+                <p>📍 Location: Lagos, Nigeria</p>
+            </div>
+
+            <form id="contactForm" style="margin-top: 30px;">
+                <h3 style="margin-bottom: 20px;">Or send us a message:</h3>
+                <div class="form-group">
+                    <input type="text" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Your Email">
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Your Phone Number">
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Which pajamas are you interested in?"></textarea>
+                </div>
+                <button type="submit">💜 Send Message 💜</button>
+            </form>
+        </section>
+    </div>
+
+    <footer>
+        <p>🌙 Lola Wears — Sweet Dreams Start Here 🌙</p>
+        <p style="margin-top: 10px;">© 2024 Lola Wears | Cozy Nightwear for Everyone</p>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('💜 Thank you! Lola will reply within 24 hours. Sweet dreams! 🌙');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
